@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}</style>
+<title>Jyotish Darshan</title>
+<meta name="description" content="Vedic astrology, numerology, kundli and vastu consultations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap">
+<style>
+/* Layout: night-sky bands (ink) alternate with parchment bands; one rotating zodiac wheel is the hero's centrepiece. */
+:root {
+  --ink: #130b13;
+  --night: #1d1120;
+  --panel: #27182b;
+  --gold: #d8b15d;
+  --gold-soft: #f1d796;
+  --saffron: #e27a2f;
+  --text: #f4eadc;
+  --muted: #bba9a2;
+  --line: rgba(216, 177, 93, .24);
+  --parchment: #f7efe1;
+  --parchment-2: #efe2cb;
+  --ink-text: #2b1a20;
+  --ink-muted: #6e5a55;
+  --wa: #25a35a;
+
+  --f-display: "Marcellus", "Cormorant Garamond", Georgia, serif;
+  --f-body: "Mukta", "Segoe UI", system-ui, sans-serif;
+  --f-deva: "Tiro Devanagari Hindi", "Mukta", serif;
+
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --wrap: 1180px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--ink);
+}
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.deva { font-family: var(--f-deva); }
+.eyebrow {
+  font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold);
+  display: inline-flex; align-items: center; gap: 10px; font-weight: 600;
+}
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 16px;
+  text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  font-family: var(--f-body); transition: transform .2s, background .2s, box-shadow .2s;
+}
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--gold-soft); outline-offset: 3px;
+}
+.btn-gold { background: linear-gradient(180deg, var(--gold-soft), var(--gold)); color: #2a1608; box-shadow: 0 8px 24px rgba(216,177,93,.25); }
+.btn-gold:hover { transform: translateY(-2px); }
+.btn-ghost { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.03); }
+.btn-ghost:hover { border-color: var(--gold); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------- Top ticker ---------- */
+.ticker { background: #0c060c; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); overflow: hidden; }
+.ticker-track { display: flex; gap: 48px; white-space: nowrap; padding-block: 8px; animation: tick 40s linear infinite; width: max-content; }
+.ticker-track span { display: inline-flex; gap: 10px; align-items: center; }
+.ticker-track b { color: var(--gold); font-weight: 500; }
+@keyframes tick { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+/* ---------- Header ---------- */
+header.site {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: rgba(19, 11, 19, .88); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.brand svg { width: 44px; height: 44px; flex: none; }
+.brand-name { font-family: var(--f-display); font-size: 22px; color: var(--gold-soft); line-height: 1; }
+.brand-sub { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.nav-links a { text-decoration: none; color: var(--text); font-size: 15px; opacity: .85; }
+.nav-links a:hover { color: var(--gold-soft); opacity: 1; }
+.nav-cta { display: flex; align-items: center; gap: 14px; }
+.nav-phone { text-align: right; line-height: 1.2; font-size: 13px; color: var(--muted); }
+.nav-phone strong { display: block; color: var(--gold-soft); font-size: 17px; font-weight: 600; }
+.menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 10px; width: 44px; height: 44px; cursor: pointer; }
+.menu-btn svg { width: 22px; height: 22px; }
+.mobile-menu { border-top: 1px solid var(--line); padding-block: 12px 20px; }
+.mobile-menu a { display: block; padding: 12px 0; text-decoration: none; border-bottom: 1px solid rgba(216,177,93,.1); }
+@media (max-width: 980px) {
+  .nav-links, .nav-phone { display: none; }
+  .menu-btn { display: inline-grid; place-items: center; }
+}
+@media (max-width: 520px) {
+  .nav-cta .btn { padding: 10px 16px; font-size: 14px; }
+  .brand-sub { display: none; }
+  .brand-name { font-size: 19px; }
+}
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; background:
+  radial-gradient(900px 500px at 78% 40%, rgba(226,122,47,.16), transparent 60%),
+  radial-gradient(700px 500px at 10% 0%, rgba(120,40,90,.35), transparent 60%),
+  var(--night); }
+.stars { position: absolute; inset: 0; pointer-events: none; opacity: .7; }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding-block: 64px 72px; }
+.hero-copy { min-width: 0; display: grid; gap: 22px; }
+.mantra { font-family: var(--f-deva); color: var(--gold); font-size: 20px; }
+.hero h1 { font-size: clamp(38px, 5.4vw, 66px); }
+.hero h1 em { font-style: normal; color: var(--gold-soft); }
+.hero-lead { font-size: 19px; color: var(--muted); max-width: 56ch; }
+.hero-lead strong { color: var(--text); font-weight: 600; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.chips li { font-size: 14px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); background: rgba(255,255,255,.03); }
+.wheel-wrap { position: relative; aspect-ratio: 1; max-width: 520px; width: 100%; justify-self: center; }
+.wheel-wrap::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(241,215,150,.22), transparent 65%); filter: blur(10px); }
+#wheel { position: relative; width: 100%; height: 100%; animation: spin 140s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #wheel { animation: none; } }
+.wheel-badge {
+  position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 10px 18px; display: flex; gap: 12px; align-items: center; white-space: nowrap;
+  box-shadow: 0 12px 30px rgba(0,0,0,.4);
+}
+.wheel-badge .stars-row { color: var(--gold); letter-spacing: 2px; }
+.wheel-badge small { color: var(--muted); display: block; font-size: 12px; line-height: 1.2; }
+.wheel-badge strong { font-size: 15px; }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; padding-block: 40px 56px; }
+  .wheel-wrap { max-width: 380px; order: -1; }
+}
+
+/* ---------- Trust strip ---------- */
+.trust { background: var(--panel); border-block: 1px solid var(--line); }
+.trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.trust-item { padding: 26px 20px; text-align: center; border-left: 1px solid var(--line); }
+.trust-item:first-child { border-left: 0; }
+.trust-num { font-family: var(--f-display); font-size: 38px; color: var(--gold-soft); line-height: 1; font-variant-numeric: tabular-nums; }
+.trust-label { color: var(--muted); font-size: 14px; margin-top: 8px; }
+@media (max-width: 700px) {
+  .trust-grid { grid-template-columns: repeat(2, 1fr); }
+  .trust-item:nth-child(3) { border-left: 0; }
+  .trust-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* ---------- Sections ---------- */
+section { padding-block: 88px; }
+.sec-head { display: grid; gap: 14px; max-width: 720px; margin-bottom: 48px; }
+.sec-head h2 { font-size: clamp(30px, 3.8vw, 46px); }
+.sec-head p { color: var(--muted); font-size: 18px; }
+.light { background: var(--parchment); color: var(--ink-text); }
+.light .sec-head p { color: var(--ink-muted); }
+.light .eyebrow { color: #9a6b1c; }
+@media (max-width: 700px) { section { padding-block: 64px; } }
+
+/* Services */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.svc {
+  background: #fffaf1; border: 1px solid #e6d4b3; border-radius: 18px; padding: 28px;
+  display: grid; gap: 12px; align-content: start; min-width: 0;
+  transition: transform .25s, box-shadow .25s;
+}
+.svc:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(90,50,20,.12); }
+.svc-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--ink); color: var(--gold-soft); }
+.svc-icon svg { width: 28px; height: 28px; }
+.svc h3 { font-size: 23px; color: var(--ink-text); }
+.svc p { color: var(--ink-muted); font-size: 16px; }
+.svc .more { margin-top: 4px; font-weight: 600; color: #9a4f17; text-decoration: none; font-size: 15px; }
+.svc.featured { background: var(--ink); border-color: var(--ink); color: var(--text); grid-row: span 2; display: flex; flex-direction: column; }
+.svc.featured h3 { color: var(--gold-soft); font-size: 30px; }
+.svc.featured p { color: var(--muted); }
+.svc.featured .svc-icon { background: var(--gold); color: var(--ink); }
+.svc.featured .more { color: var(--gold-soft); }
+.num-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; padding-top: 18px; }
+.num-grid span { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; font-family: var(--f-display); font-size: 26px; color: var(--gold); }
+.tag { display: inline-block; width: fit-content; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--saffron); color: #fff; font-weight: 600; }
+@media (max-width: 980px) { .services-grid { grid-template-columns: repeat(2, 1fr); } .svc.featured { grid-row: auto; grid-column: 1 / -1; } .num-grid { grid-template-columns: repeat(9, 1fr); } .num-grid span { font-size: 18px; } }
+@media (max-width: 600px) { .services-grid { grid-template-columns: 1fr; } .num-grid { grid-template-columns: repeat(9, 1fr); gap: 4px; } .num-grid span { font-size: 15px; border-radius: 6px; } }
+
+/* Numerology calculator */
+.numero { background:
+  radial-gradient(600px 400px at 90% 10%, rgba(216,177,93,.12), transparent 60%), var(--night); }
+.numero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.calc { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 30px; display: grid; gap: 18px; min-width: 0; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; color: var(--muted); font-weight: 500; }
+.field input, .field select, .field textarea {
+  width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--ink);
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); outline: none; }
+.results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.res { background: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 16px 12px; text-align: center; min-width: 0; }
+.res .n { font-family: var(--f-display); font-size: 44px; color: var(--gold-soft); line-height: 1; font-variant-numeric: tabular-nums; }
+.res .k { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.res .k .deva { display: block; color: var(--gold); font-size: 15px; }
+.reading { border-left: 2px solid var(--gold); padding: 4px 0 4px 16px; color: var(--text); }
+.reading strong { color: var(--gold-soft); font-weight: 600; }
+.calc-note { font-size: 13px; color: var(--muted); }
+.numero-copy { display: grid; gap: 22px; min-width: 0; }
+.planet-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.planet-table th, .planet-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+.planet-table th { color: var(--gold); font-weight: 500; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.planet-table td:first-child { font-family: var(--f-display); color: var(--gold-soft); font-size: 20px; width: 48px; font-variant-numeric: tabular-nums; }
+.planet-table td:last-child { color: var(--muted); }
+.table-scroll { overflow-x: auto; }
+@media (max-width: 900px) { .numero-grid { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .calc { padding: 20px; } .res .n { font-size: 34px; } }
+
+/* About */
+.about-grid { display: grid; max-width: 900px; }
+.about-grid .creds { grid-template-columns: repeat(2, 1fr); border-top: 1px solid #e0cba5; padding-top: 20px; margin-top: 6px; }
+.portrait { position: relative; aspect-ratio: 4 / 5; max-width: 440px; width: 100%; border-radius: 220px 220px 24px 24px; overflow: hidden; background: linear-gradient(180deg, #3a2030, var(--ink)); border: 1px solid #d9c39a; justify-self: center; }
+.portrait svg { width: 100%; height: 100%; display: block; }
+.portrait-cap { position: absolute; left: 16px; right: 16px; bottom: 16px; background: rgba(19,11,19,.85); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; color: var(--text); font-size: 14px; }
+.portrait-cap strong { color: var(--gold-soft); font-family: var(--f-display); font-size: 19px; font-weight: 400; display: block; }
+.about-copy { display: grid; gap: 20px; min-width: 0; }
+.about-copy h2 { font-size: clamp(30px, 3.6vw, 44px); }
+.about-copy p { color: var(--ink-muted); font-size: 18px; max-width: 62ch; }
+.creds { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.creds li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; }
+.creds svg { width: 20px; height: 20px; flex: none; color: #9a6b1c; margin-top: 3px; }
+@media (max-width: 600px) { .about-grid .creds { grid-template-columns: 1fr; } }
+
+/* Process */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; border-top: 1px solid var(--line); }
+.step { padding: 28px 24px 8px 0; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.step + .step { padding-left: 24px; border-left: 1px solid var(--line); }
+.step-n { font-family: var(--f-display); font-size: 44px; color: var(--gold); line-height: 1; }
+.step h3 { font-size: 22px; }
+.step p { color: var(--muted); font-size: 16px; }
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(3) { border-left: 0; padding-left: 0; }
+  .step:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 520px) {
+  .steps { grid-template-columns: 1fr; }
+  .step + .step { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* Testimonials */
+.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.review { background: #fffaf1; border: 1px solid #e6d4b3; border-radius: 18px; padding: 26px; display: grid; gap: 14px; align-content: start; }
+.review .stars-row { color: #c58b1f; letter-spacing: 3px; }
+.review blockquote { margin: 0; font-size: 17px; color: var(--ink-text); }
+.review footer { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--gold-soft); font-family: var(--f-display); font-size: 18px; flex: none; }
+.review footer strong { display: block; font-size: 15px; }
+.review footer small { color: var(--ink-muted); }
+.sample-note { font-size: 13px; color: var(--ink-muted); margin-top: 18px; }
+@media (max-width: 900px) { .reviews { grid-template-columns: 1fr; } }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; }
+.faq-list { display: grid; gap: 12px; min-width: 0; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 0 22px; }
+summary { cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 500; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--gold); font-size: 24px; line-height: 1; transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--muted); padding-bottom: 18px; }
+@media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+/* Contact */
+.contact { background: linear-gradient(180deg, var(--night), var(--ink)); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; }
+.contact-info { display: grid; gap: 22px; align-content: start; min-width: 0; }
+.info-row { display: flex; gap: 16px; align-items: flex-start; }
+.info-row .ic { width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--gold); flex: none; }
+.info-row .ic svg { width: 22px; height: 22px; }
+.info-row small { color: var(--muted); display: block; font-size: 13px; }
+.info-row .val { font-size: 18px; user-select: all; }
+.form { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 32px; display: grid; gap: 16px; min-width: 0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-done { display: grid; gap: 14px; text-align: center; padding: 20px 0; }
+.form-done h3 { color: var(--gold-soft); font-size: 28px; }
+.form-done p { color: var(--muted); }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } .form { padding: 22px; } }
+
+/* Footer */
+footer.site { background: #0c060c; border-top: 1px solid var(--line); padding-block: 48px calc(28px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 15px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+.foot-grid h4 { font-family: var(--f-display); font-weight: 400; color: var(--gold-soft); font-size: 18px; margin: 0 0 12px; }
+.foot-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.foot-grid a { text-decoration: none; }
+.foot-grid a:hover { color: var(--gold-soft); }
+.foot-bottom { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
+
+/* Floating buttons */
+.float {
+  position: fixed; z-index: 70; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: grid; gap: 12px;
+}
+.float a { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+.float a svg { width: 28px; height: 28px; }
+.float .wa { background: var(--wa); color: #fff; }
+.float .call { background: var(--gold); color: var(--ink); }
+
+/* ---------- Photos ---------- */
+img { display: block; }
+.svc-img, .love-photo img, .about-photo img { height: auto; }
+.svc { padding: 0; overflow: hidden; gap: 0; }
+.svc-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 30%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.svc:hover .svc-img { transform: scale(1.06); }
+.svc-body { padding: 22px 24px 26px; display: grid; gap: 10px; align-content: start; position: relative; background: inherit; }
+.svc h3 small, .love h2 small { display: block; font-family: var(--f-body); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #9a6b1c; margin-top: 4px; font-weight: 600; }
+.svc.featured { display: grid; grid-template-rows: 1fr auto; }
+.svc.featured .svc-img { aspect-ratio: auto; height: 100%; min-height: 260px; }
+.svc.featured h3 small { color: var(--gold); }
+@media (max-width: 980px) { .svc.featured .svc-img { aspect-ratio: 16 / 9; height: auto; min-height: 0; } }
+
+/* Love problem section */
+.love { background:
+  radial-gradient(700px 420px at 15% 30%, rgba(200,40,80,.22), transparent 60%),
+  radial-gradient(600px 400px at 90% 90%, rgba(216,177,93,.12), transparent 60%), var(--night); }
+.love-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+.love-photo { position: relative; margin: 0; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0,0,0,.45); min-width: 0; }
+.love-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 35%; }
+.love-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(19,11,19,.85)); }
+.love-photo figcaption { position: absolute; z-index: 1; left: 20px; bottom: 20px; right: 20px; font-family: var(--f-display); font-size: 24px; color: var(--gold-soft); display: flex; align-items: center; gap: 10px; }
+.heart { color: #ff5c7a; font-size: 28px; animation: beat 1.4s ease-in-out infinite; display: inline-block; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } 45% { transform: scale(1.15); } }
+.love-copy { display: grid; gap: 20px; min-width: 0; }
+.love-copy h2 { font-size: clamp(30px, 3.8vw, 46px); }
+.love-copy h2 em { font-style: normal; color: #ff8aa0; }
+.love-copy > p { color: var(--muted); font-size: 18px; max-width: 60ch; }
+.love-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.love-list li { display: grid; gap: 2px; padding: 12px 14px 12px 40px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.03); position: relative; transition: border-color .3s, background .3s, transform .3s; }
+.love-list li::before { content: "♥"; position: absolute; left: 14px; top: 12px; color: #ff5c7a; }
+.love-list li:hover { border-color: #ff8aa0; background: rgba(255,92,122,.08); transform: translateX(4px); }
+.love-list strong { font-weight: 600; color: var(--text); font-size: 16px; }
+.love-list span { color: var(--muted); font-size: 14px; }
+@media (max-width: 900px) { .love-grid { grid-template-columns: 1fr; gap: 36px; } .love-photo img { aspect-ratio: 16 / 11; } }
+@media (max-width: 520px) { .love-list { grid-template-columns: 1fr; } }
+
+/* Love CTA banner */
+.cta-banner { position: relative; overflow: hidden; text-align: center; padding-block: 110px; }
+.cta-banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.cta-banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,11,19,.78), rgba(60,15,35,.72) 60%, rgba(19,11,19,.9)); z-index: 1; }
+.cta-inner { position: relative; z-index: 2; display: grid; gap: 18px; justify-items: center; }
+.cta-inner h2 { font-size: clamp(32px, 5vw, 58px); color: var(--gold-soft); }
+.cta-inner p { color: var(--text); font-size: 18px; max-width: 52ch; }
+.cta-inner .hero-actions { justify-content: center; }
+@media (max-width: 640px) { .cta-banner { padding-block: 72px; } }
+
+/* About photo */
+.about-grid { grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; max-width: none; }
+.about-photo { margin: 0; border-radius: 200px 200px 22px 22px; overflow: hidden; border: 1px solid #d9c39a; box-shadow: 0 24px 50px rgba(90,50,20,.18); max-width: 420px; width: 100%; justify-self: center; }
+.about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 36px; } .about-photo { max-width: 320px; } }
+
+/* Gallery */
+.gallery { display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-auto-rows: 220px; gap: 14px; }
+.gallery figure { margin: 0; position: relative; overflow: hidden; border-radius: 16px; min-width: 0; }
+.gallery .g-tall { grid-row: span 2; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.gallery figure:hover img { transform: scale(1.08); }
+.gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px 12px; color: #fff; font-weight: 600; background: linear-gradient(180deg, transparent, rgba(0,0,0,.7)); }
+@media (max-width: 760px) { .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; } .gallery .g-tall { grid-column: 1 / -1; grid-row: span 1; } }
+
+#reviews .sample-note { color: var(--muted); }
+/* FAQ now on a light band */
+.light details { background: #fffaf1; border-color: #e6d4b3; }
+.light summary { color: var(--ink-text); }
+.light details p { color: var(--ink-muted); }
+.light summary::after { color: #9a6b1c; }
+
+/* ---------- Animations ---------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes zoomIn { from { opacity: 0; transform: scale(.85) rotate(-20deg); } to { opacity: 1; transform: none; } }
+@keyframes floatY { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-6px); } }
+@keyframes shine { from { left: -60%; } to { left: 130%; } }
+@keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(37,163,90,.55); } 80%, 100% { box-shadow: 0 0 0 16px rgba(37,163,90,0); } }
+@keyframes glowPulse { 0%, 100% { opacity: .7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes popIn { from { transform: scale(.6); opacity: .3; } to { transform: none; opacity: 1; } }
+
+/* Hero entrance (plays once on load) */
+.hero-copy > * { animation: fadeUp .8s cubic-bezier(.2,.7,.2,1) both; }
+.hero-copy > *:nth-child(1) { animation-delay: .05s; }
+.hero-copy > *:nth-child(2) { animation-delay: .15s; }
+.hero-copy > *:nth-child(3) { animation-delay: .25s; }
+.hero-copy > *:nth-child(4) { animation-delay: .4s; }
+.hero-copy > *:nth-child(5) { animation-delay: .55s; }
+.hero-copy > *:nth-child(6) { animation-delay: .7s; }
+.wheel-wrap { animation: zoomIn 1.2s cubic-bezier(.2,.7,.2,1) both .1s; }
+.wheel-wrap::before { animation: glowPulse 5s ease-in-out infinite; }
+.wheel-badge { animation: floatY 4s ease-in-out infinite; }
+.hero h1 em {
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft), #fff3cf, var(--gold-soft), var(--gold));
+  background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: textShine 6s linear infinite;
+}
+@keyframes textShine { to { background-position: 200% center; } }
+
+/* Gold button shine sweep */
+.btn-gold { position: relative; overflow: hidden; }
+.btn-gold::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: skewX(-20deg); animation: shine 3.5s ease-in-out infinite;
+}
+
+/* WhatsApp pulse */
+.float .wa, .mbar .m-wa { animation: pulseRing 2.2s ease-out infinite; }
+
+/* Card hovers */
+.svc-icon { transition: transform .4s, background .3s; }
+.svc:hover .svc-icon { transform: rotate(-8deg) scale(1.08); }
+.svc.featured .num-grid span { transition: background .3s, color .3s, transform .3s; }
+.svc.featured .num-grid span:hover { background: var(--gold); color: var(--ink); transform: translateY(-3px); }
+.review { transition: transform .3s, box-shadow .3s; }
+.review:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(90,50,20,.12); }
+.step-n { transition: transform .3s, color .3s; display: inline-block; }
+.step:hover .step-n { transform: scale(1.15); color: var(--gold-soft); }
+.planet-table tbody tr { transition: background .25s; }
+.planet-table tbody tr:hover { background: rgba(216,177,93,.08); }
+.res .n.pop { animation: popIn .5s cubic-bezier(.3,1.6,.5,1); }
+
+/* Scroll reveal: only applied by JS to elements below the fold, so the page is complete without it */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Mobile action bar (Call + WhatsApp), shown instead of floating buttons on phones */
+.mbar { display: none; }
+
+/* ---------- Mobile refinements ---------- */
+.btn { white-space: nowrap; }
+@media (max-width: 900px) {
+  .hero-grid { gap: 28px; padding-block: 32px 48px; }
+  .wheel-wrap { order: 0; max-width: 300px; }
+  .hero-actions .btn { flex: 1 1 220px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  .ticker { font-size: 12.5px; }
+  .ticker-track { padding-block: 6px; gap: 32px; }
+  .nav { padding-block: 10px; gap: 12px; }
+  .brand svg { width: 38px; height: 38px; }
+  .hero h1 { font-size: 34px; }
+  .mantra { font-size: 17px; }
+  .hero-lead { font-size: 17px; }
+  .chips li { font-size: 13px; padding: 5px 12px; }
+  .wheel-wrap { max-width: 270px; margin-bottom: 18px; }
+  .wheel-badge { padding: 8px 14px; }
+  section { padding-block: 56px; }
+  .sec-head { margin-bottom: 32px; }
+  .sec-head h2, .about-copy h2 { font-size: 30px; }
+  .sec-head p, .about-copy p { font-size: 16px; }
+  .trust-item { padding: 20px 12px; }
+  .trust-num { font-size: 30px; }
+  .svc-body { padding: 18px 20px 22px; }
+  .svc.featured h3 { font-size: 26px; }
+  .review { padding: 22px; }
+  summary { font-size: 16px; padding: 16px 0; }
+  details { padding: 0 18px; }
+  .info-row .val { font-size: 16px; }
+  .foot-grid a, .foot-grid li { display: inline-block; padding-block: 6px; }
+  .svc .more { display: inline-block; padding-block: 8px; }
+  .float { display: none; }
+  .mbar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    position: fixed; z-index: 70; left: 0; right: 0; bottom: 0;
+    padding: 10px var(--gutter-r) calc(10px + env(safe-area-inset-bottom, 0px)) var(--gutter-l);
+    background: rgba(12, 6, 12, .96); border-top: 1px solid var(--line); backdrop-filter: blur(10px);
+  }
+  .mbar a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 16px; }
+  .mbar svg { width: 20px; height: 20px; }
+  .mbar .m-call { background: linear-gradient(180deg, var(--gold-soft), var(--gold)); color: #2a1608; }
+  .mbar .m-wa { background: var(--wa); color: #fff; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: 30px; }
+  .nav-cta .btn { padding: 9px 13px; }
+  .brand-name { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top ticker -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span><b>Love Problem?</b> Ivattu ne Guruji jothe maatanaadi</span>
+    <span><b>★ 4.9</b> Google rating (120+ reviews)</span>
+    <span>Love Problem · Maduve · Kundli · Numerology · Vastu</span>
+    <span><b>20,000+</b> salahegalu needalaagide</span>
+    <span><b>100%</b> gopya mattu surakshita</span>
+    <span>Phone, video mattu nera bhetiya salahe</span>
+    <span><b>Love Problem?</b> Ivattu ne Guruji jothe maatanaadi</span>
+    <span><b>★ 4.9</b> Google rating (120+ reviews)</span>
+    <span>Love Problem · Maduve · Kundli · Numerology · Vastu</span>
+    <span><b>20,000+</b> salahegalu needalaagide</span>
+    <span><b>100%</b> gopya mattu surakshita</span>
+    <span>Phone, video mattu nera bhetiya salahe</span>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="#d8b15d" stroke-width="1.2"/>
+          <circle cx="24" cy="24" r="16" fill="none" stroke="#d8b15d" stroke-width=".8" stroke-dasharray="2 2.2"/>
+          <g fill="#f1d796">
+            <path d="M24 10 L26.2 21.8 L38 24 L26.2 26.2 L24 38 L21.8 26.2 L10 24 L21.8 21.8 Z"/>
+          </g>
+          <circle cx="24" cy="24" r="3.2" fill="#130b13" stroke="#f1d796"/>
+        </svg>
+        <span>
+          <div class="brand-name">Jyotish Darshan</div>
+          <div class="brand-sub">Jyotisha &amp; Sankhyashastra Kendra</div>
+        </span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#love">Love Problem</a></li>
+        <li><a href="#services">Sevegalu</a></li>
+        <li><a href="#numerology">Numerology</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Samparka</a></li>
+      </ul>
+      <div class="nav-cta">
+        <div class="nav-phone">Guruji ge call maadi<strong>+91 93803 81007</strong></div>
+        <a class="btn btn-gold" href="#contact">Book Maadi</a>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu tereyiri">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#love">Love Problem (Preeti samasye)</a>
+      <a href="#services">Sevegalu (Services)</a>
+      <a href="#numerology">Numerology (Sankhyashastra)</a>
+      <a href="#about">Namma bagge (About)</a>
+      <a href="#gallery">Gallery (Chitragalu)</a>
+      <a href="#contact">Samparka (Contact)</a>
+      <a href="tel:+919380381007">Call: +91 93803 81007</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- Hero -->
+<section class="hero" style="padding-block:0">
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="mantra">॥ Om Namah Shivaya ॥</div>
+      <span class="eyebrow">Love Problem Specialist · Vedic Jyotishi</span>
+      <h1><em>Love Problem</em> ge nikhara parihara, Jyotisha mattu Numerology mooloka</h1>
+      <p class="hero-lead">Preeti doora aagideya? Maduve tadavaaguttideya? Mane alli jagala? <strong>Acharya Ji</strong> avaru nimma <strong>janma kundli</strong> mattu <strong>janma sankhye</strong> eradannu nodi, nimagaagiye sariyaada parihara needuttare.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          Appointment Book Maadi
+        </a>
+        <a class="btn btn-ghost" href="#love">Love Problem Parihara</a>
+      </div>
+      <ul class="chips">
+        <li>25+ varshagala anubhava</li>
+        <li>TV alli kaanisikondiddare</li>
+        <li>Kannada · English · Hindi</li>
+      </ul>
+    </div>
+    <div class="wheel-wrap">
+      <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Hanneradu rashigalu mattu ippattelu nakshatragala chakra"></svg>
+      <div class="wheel-badge">
+        <span class="stars-row">★★★★★</span>
+        <span><strong>4.9 / 5</strong><small>120+ Google reviews</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust -->
+<div class="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-item"><div class="trust-num">25+</div><div class="trust-label">Varshagala anubhava</div></div>
+    <div class="trust-item"><div class="trust-num">20k+</div><div class="trust-label">Salahegalu needalaagide</div></div>
+    <div class="trust-item"><div class="trust-num">5000+</div><div class="trust-label">Love Problem parihara</div></div>
+    <div class="trust-item"><div class="trust-num">4.9★</div><div class="trust-label">Google rating</div></div>
+  </div>
+</div>
+
+<!-- Love problem focus -->
+<section class="love" id="love">
+  <div class="wrap love-grid">
+    <figure class="love-photo">
+      <img src="images/love-problem.jpg" alt="Seere mattu kurta dharisida jodi" loading="lazy" width="900" height="600">
+      <figcaption><span class="heart">♥</span> Love Problem Specialist</figcaption>
+    </figure>
+    <div class="love-copy">
+      <span class="eyebrow">Love Problem (Preeti samasye)</span>
+      <h2>Preeti doora aagideya? <em>Chinte bedi</em>, parihara ide</h2>
+      <p>Preeti jeevanada atyanta mukhya bhaaga. Grahagala sthiti sariyilladiddaga, olle sambandhavu kooda jagala, doora mattu tappu tilivalikege hogabahudu. Guruji nimma mattu nimma sangaatiya kundli nodi, samasyeya mool kaarana tilisi, sulabha parihara needuttare.</p>
+      <ul class="love-list">
+        <li><strong>Breakup</strong><span>Preeti doora aagide</span></li>
+        <li><strong>Lost Love Back</strong><span>Kaledukonda preeti matte padeyiri</span></li>
+        <li><strong>Parents Not Agreeing</strong><span>Tande-taayi opputtilla</span></li>
+        <li><strong>Inter-caste Marriage</strong><span>Antarjaateeya maduve</span></li>
+        <li><strong>Husband Wife Problem</strong><span>Ganda-hendati jagala</span></li>
+        <li><strong>One-sided Love</strong><span>Ondu kadeya preeti</span></li>
+        <li><strong>Marriage Delay</strong><span>Maduve tadavaaguttide</span></li>
+        <li><strong>Divorce Problem</strong><span>Vichchedana samasye</span></li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#contact">Love Problem ge Salahe Padeyiri</a>
+        <a class="btn btn-ghost" href="https://wa.me/919380381007?text=Namaskara%20Guruji%2C%20nanage%20Love%20Problem%20bagge%20salahe%20beku." target="_blank" rel="noopener">WhatsApp maadi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="light" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Sevegalu (Our Services)</span>
+      <h2>Jeevanada prati tiruvinalli sariyaada margadarshana</h2>
+      <p>Prati salaheyu nimma huttida dinanka, samaya mattu sthala dinda shuruvaaguttade. Parihara sulabha: mantra, daana, upavaasa, ratna athava maneyalli chikka badalavane.</p>
+    </div>
+    <div class="services-grid">
+      <article class="svc featured">
+        <img class="svc-img" src="images/love-hands.jpg" alt="Maduve homada munde kai hididiruva jodi" loading="lazy" width="900" height="600">
+        <div class="svc-body">
+          <span class="tag">Hechchu jana book maaduva seve</span>
+          <h3>Love Problem <small>Preeti samasye</small></h3>
+          <p>Breakup, tande-taayi oppadiruvudu, antarjaateeya maduve, ganda-hendati jagala. Ellakku kundli aadharita parihara. Nimma preeti matte nimmade aagali.</p>
+          <a class="more" href="#love">Love Problem bagge hechchu odi →</a>
+        </div>
+      </article>
+      <article class="svc">
+        <img class="svc-img" src="images/marriage.jpg" alt="Reshme seere mattu panche dharisida jodi" loading="lazy" width="900" height="600">
+        <div class="svc-body">
+          <h3>Kundli Milan <small>Maduve hondaanike</small></h3>
+          <p>36 guna hondaanike mattu eradu kundligala aala parisheelane. Maduve tadavaadare parihara.</p>
+        </div>
+      </article>
+      <article class="svc">
+        <img class="svc-img" src="images/numbers.jpg" alt="Bere bere sankhyegalu" loading="lazy" width="900" height="600">
+        <div class="svc-body">
+          <h3>Numerology <small>Sankhyashastra</small></h3>
+          <p>Mulank mattu Bhagyank nodi hesaru, mobile number, vyapaarada hesaru sari maadi. Shubha dinankagalu.</p>
+          <a class="more" href="#numerology">Free calculator →</a>
+        </div>
+      </article>
+      <article class="svc">
+        <img class="svc-img" src="images/kundli.jpg" alt="Rashi chakrada chitra" loading="lazy" width="900" height="600">
+        <div class="svc-body">
+          <h3>Janma Kundli <small>Birth Chart</small></h3>
+          <p>Dasha, gochara mattu dosha vishleshane: Kuja dosha, Kaala Sarpa, Pitru dosha, Saade Saati.</p>
+        </div>
+      </article>
+      <article class="svc">
+        <img class="svc-img" src="images/family.jpg" alt="Sooryaastadalli kai hididiruva kutumba" loading="lazy" width="900" height="600">
+        <div class="svc-body">
+          <h3>Family Problem <small>Kutumba samasye</small></h3>
+          <p>Maneyalli jagala, makkala samasye, aasti vivaada. Shaanti mattu hondaanike tarisuva parihara.</p>
+        </div>
+      </article>
+      <article class="svc">
+        <img class="svc-img" src="images/business.jpg" alt="Office meeting" loading="lazy" width="900" height="600">
+        <div class="svc-body">
+          <h3>Career &amp; Business <small>Udyoga mattu Vyapara</small></h3>
+          <p>Sariyaada kshetra, kelasa badalisuva samaya, partnership mattu hosa angadi tereyalu muhurta.</p>
+        </div>
+      </article>
+      <article class="svc">
+        <img class="svc-img" src="images/home.jpg" alt="Mangalore henchina mane" loading="lazy" width="900" height="600">
+        <div class="svc-body">
+          <h3>Vastu Shastra <small>Mane mattu office</small></h3>
+          <p>Kedavade illade mane, office mattu factory Vastu. Site visit mattu online plan parisheelane.</p>
+        </div>
+      </article>
+      <article class="svc">
+        <img class="svc-img" src="images/palm.jpg" alt="Tereda angai" loading="lazy" width="900" height="600">
+        <div class="svc-body">
+          <h3>Palm Reading <small>Hasta rekha</small></h3>
+          <p>Nimma angaiya rekhegalu bhoota, vartamaana mattu bhavishyavannu heluttave. Photo kalisi saaku.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Love CTA banner -->
+<section class="cta-banner">
+  <img src="images/love-hero.jpg" alt="" loading="lazy" width="900" height="1350">
+  <div class="wrap cta-inner">
+    <span class="eyebrow">Love Problem? Ivattu ne parihara</span>
+    <h2>Nimma preeti matte nimmade aagali</h2>
+    <p>5000 kku hechchu jodigalige Guruji sahaaya maadiddare. Nimma vivara sampoorna gopyavaagi iralaagutte.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="tel:+919380381007">Call Maadi: 93803 81007</a>
+      <a class="btn btn-ghost" href="https://wa.me/919380381007" target="_blank" rel="noopener">WhatsApp Maadi</a>
+    </div>
+  </div>
+</section>
+
+<!-- Numerology calculator -->
+<section class="numero" id="numerology">
+  <div class="wrap numero-grid">
+    <div class="numero-copy">
+      <span class="eyebrow">Free Numerology check</span>
+      <h2 style="font-size:clamp(30px,3.8vw,46px)">Nimma Mulank, Bhagyank mattu Hesarina sankhye tiliyiri</h2>
+      <p style="color:var(--muted);font-size:18px">Nimma huttida dinanka mattu hesaru haaki. Idu Chaldean paddhatiyannu balasuttade. Parihara sahita poorna reading ge session book maadi.</p>
+      <div class="table-scroll">
+        <table class="planet-table">
+          <thead><tr><th>No.</th><th>Graha</th><th>Swabhava</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Surya (Sun)</td><td>Nayakatva, adhikara</td></tr>
+            <tr><td>2</td><td>Chandra (Moon)</td><td>Bhavane, srujanasheelate</td></tr>
+            <tr><td>3</td><td>Guru (Jupiter)</td><td>Jnana, bodhane</td></tr>
+            <tr><td>4</td><td>Rahu</td><td>Achanaka badalavane, tantrajnana</td></tr>
+            <tr><td>5</td><td>Budha (Mercury)</td><td>Vyapara, samvahana</td></tr>
+            <tr><td>6</td><td>Shukra (Venus)</td><td>Aishwarya, preeti, kale</td></tr>
+            <tr><td>7</td><td>Ketu</td><td>Adhyatma, samshodhane</td></tr>
+            <tr><td>8</td><td>Shani (Saturn)</td><td>Shistu, nidhaanavada yashassu</td></tr>
+            <tr><td>9</td><td>Kuja (Mars)</td><td>Dhairya, shakti</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <form class="calc" id="calc" novalidate>
+      <div class="field">
+        <label for="dob">Huttida dinanka (Date of birth)</label>
+        <input id="dob" type="date" value="1992-08-14" required>
+      </div>
+      <div class="field">
+        <label for="fullname">Poorna hesaru (Full name)</label>
+        <input id="fullname" type="text" value="Rahul Sharma" autocomplete="name">
+      </div>
+      <button class="btn btn-gold" type="submit">Nanna sankhyegalannu lekka haaki</button>
+      <div class="results" aria-live="polite">
+        <div class="res"><div class="n" id="rMul">5</div><div class="k"><span class="deva">Mulank</span>Janma sankhye</div></div>
+        <div class="res"><div class="n" id="rBhag">7</div><div class="k"><span class="deva">Bhagyank</span>Bhagya sankhye</div></div>
+        <div class="res"><div class="n" id="rName">5</div><div class="k"><span class="deva">Namank</span>Hesarina sankhye</div></div>
+      </div>
+      <p class="reading" id="reading"></p>
+      <p class="calc-note">Udaaharanegaagi value haakalaagide. Nimma vivara haaki nimma sankhyegalannu nodi.</p>
+    </form>
+  </div>
+</section>
+
+<!-- About -->
+<section class="light" id="about">
+  <div class="wrap about-grid">
+    <figure class="about-photo">
+      <img src="images/deity.jpg" alt="Devara mane, deepa mattu devara vigrahagalu" loading="lazy" width="900" height="1350">
+    </figure>
+    <div class="about-copy">
+      <span class="eyebrow">Namma bagge (About Guruji)</span>
+      <h2>Mooru peeligeya Jyotisha, sulabha bhaasheyalli</h2>
+      <p>Acharya Ji avaru tamma tande mattu ajjaninda Vedic Jyotisha kalitu, nantara Jyotisha Shastra mattu Numerology yannu vidhivattaagi adhyayana maadidaru. 25 kku hechchu varshagalalli Bharata mattu videshada saavira kutumbagalige, vidyaarthigalige mattu vyaapaarigalige margadarshana needidaare.</p>
+      <p>Kundli alli enu ide, kashtavaada vishaya serisi, neravaagi heluttare. Bhaya illa, avashyakavillada dubaari pooje illa. Maneyalle maadabahudaada parihara needuttare.</p>
+      <ul class="creds">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Jyotisha Acharya, Sanskrit vishwavidyalaya</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Certified Numerologist</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Love Problem Specialist</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>15+ deshagalalli clients</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Salahe hege nadeyuttade (How it works)</span>
+      <h2>Modala call inda parihara yojaneyavarege</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><h3>Janma vivara kalisi</h3><p>Huttida dinanka, sariyaada samaya mattu sthala call athava WhatsApp mooloka kalisi.</p></div>
+      <div class="step"><div class="step-n">2</div><h3>Samaya aayke maadi</h3><p>Phone, video athava nera bheti. Nimage anukoolavaada samaya aayke maadi.</p></div>
+      <div class="step"><div class="step-n">3</div><h3>Nimma reading</h3><p>Guruji nimma kundli mattu sankhyegalannu ottige nodi, nimma prashnegalige uttarisuttare.</p></div>
+      <div class="step"><div class="step-n">4</div><h3>Parihara mattu follow-up</h3><p>Baraha roopadalli parihara yojane mattu 30 dinagalolage ucchita follow-up.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="light" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Gallery (Chitragalu)</span>
+      <h2>Pooje, deepa mattu parihara</h2>
+    </div>
+    <div class="gallery">
+      <figure class="g-tall"><img src="images/diya.jpg" alt="Thaliyalli belagiruva deepagalu" loading="lazy" width="900" height="1350"><figcaption>Deepa pooje</figcaption></figure>
+      <figure><img src="images/diya-rows.jpg" alt="Saalu saalu deepagalu" loading="lazy" width="900" height="600"><figcaption>Deepotsava</figcaption></figure>
+      <figure><img src="images/gemstones.jpg" alt="Bannada ratnagalu" loading="lazy" width="900" height="600"><figcaption>Ratna (Gemstones)</figcaption></figure>
+      <figure><img src="images/hampi.jpg" alt="Hampi Virupaksha devasthana" loading="lazy" width="900" height="506"><figcaption>Hampi Virupaksha</figcaption></figure>
+      <figure><img src="images/kundli.jpg" alt="Rashi chakra" loading="lazy" width="900" height="600"><figcaption>Kundli vishleshane</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Clientgala anubhava (Reviews)</span>
+      <h2>Salahe nantara janaru enu heluttare</h2>
+    </div>
+    <div class="reviews">
+      <article class="review">
+        <div class="stars-row">★★★★★</div>
+        <blockquote>Nanna preeti doora aagittu. Guruji kundli nodi sulabha parihara kottaru. Mooru tingalalli naavu matte ottige iddeve, mane alli oppige kooda sikkitu.</blockquote>
+        <footer><span class="avatar">P</span><span><strong>Priya S.</strong><small>Love Problem</small></span></footer>
+      </article>
+      <article class="review">
+        <div class="stars-row">★★★★★</div>
+        <blockquote>Namma maduve ge tande-taayi opputtiralilla. Guruji salahe nantara ellaroo oppidaru. Ee varsha maduve aaytu. Tumba dhanyavaada Guruji.</blockquote>
+        <footer><span class="avatar">K</span><span><strong>Kiran &amp; Divya</strong><small>Inter-caste Marriage</small></span></footer>
+      </article>
+      <article class="review">
+        <div class="stars-row">★★★★★</div>
+        <blockquote>Numerology session nantara angadiya hesarina spelling badalisidevu. Mundina tingalugalalli vyapara chennaagi beleyitu.</blockquote>
+        <footer><span class="avatar">V</span><span><strong>Vikram R.</strong><small>Business Numerology</small></span></footer>
+      </article>
+    </div>
+    <p class="sample-note">Demo gaagi sample reviews. Ivugalannu nijavaada client reviews inda badalisalaaguttade.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="light" id="faq">
+  <div class="wrap faq-grid">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="eyebrow">Prashnegalu (FAQ)</span>
+      <h2>Book maaduva modalu</h2>
+      <p>Bere prashne ideya? WhatsApp maadi, kelave gantegalalli uttara needutteve.</p>
+    </div>
+    <div class="faq-list">
+      <details open><summary>Love Problem ge parihara sigutta?</summary><p>Haudu. Guruji nimma mattu nimma sangaatiya kundli nodi samasyeya kaarana tilisuttare. Breakup, tande-taayi oppadiruvudu, ganda-hendati jagala ellakku sulabha parihara ide.</p></details>
+      <details><summary>Reading ge yaava vivara beku?</summary><p>Huttida dinanka, sariyaada samaya mattu huttida sthala. Numerology ge nimma poorna hesaru. Samaya gottilladdidre Guruji adannu kooda kandu hidiyuttare.</p></details>
+      <details><summary>Phone athava video mooloka salahe maadabahude?</summary><p>Haudu. Hechchina clients phone athava video call mooloka maatanaaduttare. Nera bheti appointment mooloka maatra.</p></details>
+      <details><summary>Numerology mattu Kundli vyatyaasa enu?</summary><p>Kundli nimma huttida samayada grahagala sthitiyannu nodutte. Numerology nimma huttida dinanka mattu hesarina sankhyegalannu nodutte. Eradoo serisidare poorna chitra sigutte.</p></details>
+      <details><summary>Nanna vivara gopyavaagi iralaagutta?</summary><p>Haudu. Nimma janma vivara mattu prashnegalannu yaarigoo heluvudilla. Ellavoo 100% gopya.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow">Appointment Book Maadi</span>
+      <h2 style="font-size:clamp(30px,3.8vw,46px)">Ivattu ne Guruji jothe maatanaadi</h2>
+      <p style="color:var(--muted);font-size:18px">Form tumbi athava neravaagi samparkisi. Aade dina slot sigabahudu.</p>
+      <div class="info-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+        <div><small>Call / WhatsApp</small><div class="val">+91 93803 81007</div></div>
+      </div>
+      <div class="info-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><small>Samaya (Timings)</small><div class="val">Somavaara inda Bhaanuvaara, 9:00 AM - 8:00 PM</div></div>
+      </div>
+    </div>
+    <form class="form" id="bookForm" novalidate>
+      <div id="formFields" style="display:grid;gap:16px">
+        <div class="form-row">
+          <div class="field"><label for="bName">Nimma hesaru</label><input id="bName" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="bPhone">Phone number</label><input id="bPhone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="bDob">Huttida dinanka</label><input id="bDob" type="date"></div>
+          <div class="field"><label for="bTime">Huttida samaya</label><input id="bTime" type="time"></div>
+        </div>
+        <div class="field"><label for="bService">Seve (Service)</label>
+          <select id="bService">
+            <option>Love Problem</option><option>Kundli Milan (Maduve)</option><option>Numerology</option><option>Janma Kundli</option>
+            <option>Family Problem</option><option>Career &amp; Business</option><option>Vastu Shastra</option><option>Palm Reading</option>
+          </select>
+        </div>
+        <div class="field"><label for="bMsg">Nimma prashne (optional)</label><textarea id="bMsg" rows="3"></textarea></div>
+        <p id="formErr" style="color:#ff9b7a;font-size:14px" hidden>Dayavittu nimma hesaru mattu 10 ankiya phone number haaki.</p>
+        <button class="btn btn-gold" type="submit">Appointment Kelisi</button>
+      </div>
+      <div class="form-done" id="formDone" hidden>
+        <h3>Request sikkide</h3>
+        <p>Nimma slot confirm maadalu naave call maadutteve. Bega uttara beku andre, ade vivara WhatsApp alli kalisi.</p>
+        <a class="btn btn-ghost" id="waLink" href="https://wa.me/919380381007" target="_blank" rel="noopener">WhatsApp alli kalisi</a>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Jyotish Darshan</h4>
+        <p>Acharya Ji avarinda Love Problem parihara, Vedic Jyotisha, Numerology mattu Vastu margadarshana. Phone, video mattu nera bheti salahe.</p>
+      </div>
+      <div>
+        <h4>Sevegalu</h4>
+        <ul><li><a href="#love">Love Problem</a></li><li><a href="#numerology">Numerology</a></li><li><a href="#services">Kundli Milan</a></li><li><a href="#services">Vastu Shastra</a></li></ul>
+      </div>
+      <div>
+        <h4>Samparka</h4>
+        <ul><li>+91 93803 81007</li><li>Prati dina, 9 AM - 8 PM</li><li><a href="#contact">Appointment book maadi</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Jyotish Darshan. Ella hakkugalu kaaydirisalaagide.</span>
+      <span>Jyotisha salahe maargadarshana maatra. Idu vaidya, kaanoonu athava aarthika salaheya badalige alla.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float">
+  <a class="wa" href="https://wa.me/919380381007" target="_blank" rel="noopener" aria-label="WhatsApp alli chat maadi">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+  </a>
+  <a class="call" href="tel:+919380381007" aria-label="Call +91 93803 81007">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+  </a>
+</div>
+
+<nav class="mbar" aria-label="Quick contact">
+  <a class="m-call" href="tel:+919380381007">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+    Call Maadi
+  </a>
+  <a class="m-wa" href="https://wa.me/919380381007" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<script>
+(function () {
+  // ---------- Mobile menu ----------
+  const btn = document.getElementById('menuBtn');
+  const menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', () => {
+    const open = menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }));
+
+  // ---------- Zodiac wheel ----------
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('wheel');
+  const C = 200;
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; };
+  const pt = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+  const gold = '#d8b15d', soft = '#f1d796';
+  el('circle', { cx: C, cy: C, r: 196, fill: '#1a0f1c', stroke: gold, 'stroke-width': 1.4 });
+  el('circle', { cx: C, cy: C, r: 186, fill: 'none', stroke: gold, 'stroke-opacity': .5 });
+  el('circle', { cx: C, cy: C, r: 140, fill: 'none', stroke: gold, 'stroke-opacity': .6 });
+  el('circle', { cx: C, cy: C, r: 128, fill: 'none', stroke: gold, 'stroke-opacity': .35 });
+  // 108 fine ticks (12 rashis x 9 navamsha padas)
+  for (let i = 0; i < 108; i++) {
+    const d = i * (360 / 108);
+    const [x1, y1] = pt(186, d), [x2, y2] = pt(i % 9 === 0 ? 176 : 181, d);
+    el('line', { x1, y1, x2, y2, stroke: gold, 'stroke-opacity': .55, 'stroke-width': .8 });
+  }
+  // 12 rashi divisions + glyphs
+  const glyphs = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+  const names = ['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'];
+  for (let i = 0; i < 12; i++) {
+    const d = i * 30;
+    const [x1, y1] = pt(140, d), [x2, y2] = pt(186, d);
+    el('line', { x1, y1, x2, y2, stroke: gold, 'stroke-opacity': .6 });
+    const [gx, gy] = pt(164, d + 15);
+    const t = el('text', { x: gx, y: gy + 7, 'text-anchor': 'middle', fill: soft, 'font-size': 20, 'font-family': 'Segoe UI Symbol, Noto Sans Symbols, DejaVu Sans, sans-serif' });
+    t.textContent = glyphs[i] + '︎';
+    const [nx, ny] = pt(149, d + 15);
+    const n = el('text', { x: nx, y: ny + 3, 'text-anchor': 'middle', fill: gold, 'font-size': 8, 'font-family': 'Tiro Devanagari Hindi, serif', transform: `rotate(${d + 15} ${nx} ${ny})` });
+    n.textContent = names[i];
+  }
+  // 27 nakshatra dots on inner ring
+  for (let i = 0; i < 27; i++) {
+    const [x, y] = pt(134, i * (360 / 27));
+    el('circle', { cx: x, cy: y, r: 1.8, fill: soft, 'fill-opacity': .8 });
+  }
+  // inner star pattern: two overlapping squares (Kundli-style)
+  const sq = (rot) => { const p = [0, 90, 180, 270].map(a => pt(110, a + rot).join(',')).join(' '); el('polygon', { points: p, fill: 'none', stroke: gold, 'stroke-opacity': .45 }); };
+  sq(0); sq(45);
+  el('circle', { cx: C, cy: C, r: 78, fill: 'none', stroke: gold, 'stroke-opacity': .3, 'stroke-dasharray': '2 4' });
+  // Sun at centre
+  for (let i = 0; i < 16; i++) {
+    const d = i * 22.5;
+    const [x1, y1] = pt(36, d), [x2, y2] = pt(i % 2 ? 50 : 60, d);
+    el('line', { x1, y1, x2, y2, stroke: '#e27a2f', 'stroke-width': i % 2 ? 1.5 : 2.5, 'stroke-linecap': 'round' });
+  }
+  el('circle', { cx: C, cy: C, r: 32, fill: '#e27a2f' });
+  el('circle', { cx: C, cy: C, r: 26, fill: soft });
+  const om = el('text', { x: C, y: C + 11, 'text-anchor': 'middle', fill: '#5a2a0e', 'font-size': 30, 'font-family': 'Tiro Devanagari Hindi, serif' });
+  om.textContent = 'ॐ';
+
+  // ---------- Star field ----------
+  const cv = document.getElementById('stars');
+  const ctx = cv.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let starList = [], cw = 0, ch = 0;
+  function setupStars() {
+    const r = cv.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = r.width; ch = r.height;
+    cv.width = cw * dpr; cv.height = ch * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let seed = 7; const rand = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const count = Math.round(cw * ch / 5000);
+    starList = Array.from({ length: count }, () => ({ x: rand() * cw, y: rand() * ch, r: rand() * 1.3 + .2, a: .2 + rand() * .6, s: .5 + rand() * 2, p: rand() * 6.28 }));
+    // a few shooting-star candidates
+  }
+  let shoot = null, lastShoot = 0;
+  function drawStars(t) {
+    ctx.clearRect(0, 0, cw, ch);
+    for (const s of starList) {
+      const a = reduceMotion ? s.a : s.a * (0.55 + 0.45 * Math.sin(t / 1000 * s.s + s.p));
+      ctx.fillStyle = `rgba(241,215,150,${a})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduceMotion) {
+      if (!shoot && t - lastShoot > 5000) { shoot = { x: Math.random() * cw * .7, y: Math.random() * ch * .4, life: 0 }; lastShoot = t; }
+      if (shoot) {
+        shoot.life += 1;
+        const len = 90, k = shoot.life * 9;
+        const x = shoot.x + k, y = shoot.y + k * .45;
+        const g = ctx.createLinearGradient(x - len, y - len * .45, x, y);
+        g.addColorStop(0, 'rgba(241,215,150,0)'); g.addColorStop(1, `rgba(255,243,207,${Math.max(0, 1 - shoot.life / 45)})`);
+        ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(x - len, y - len * .45); ctx.lineTo(x, y); ctx.stroke();
+        if (shoot.life > 45) shoot = null;
+      }
+    }
+  }
+  setupStars(); drawStars(0);
+  let heroVisible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { heroVisible = e[0].isIntersecting; }).observe(cv);
+  if (!reduceMotion) (function loop(t) { if (heroVisible && !document.hidden) drawStars(t); requestAnimationFrame(loop); })(0);
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { setupStars(); drawStars(performance.now()); }, 150); });
+
+  // ---------- Numerology ----------
+  const reduce = n => { while (n > 9) n = String(n).split('').reduce((a, b) => a + +b, 0); return n; };
+  const chaldean = { a:1,b:2,c:3,d:4,e:5,f:8,g:3,h:5,i:1,j:1,k:2,l:3,m:4,n:5,o:7,p:8,q:1,r:2,s:3,t:4,u:6,v:6,w:6,x:5,y:1,z:7 };
+  const meaning = {
+    1: ['Surya', 'Huttida nayaka, mundaalatvadalli yashassu'],
+    2: ['Chandra', 'Sookshma mattu srujanasheela, paluda kelasadalli balishtha'],
+    3: ['Guru', 'Jnani mattu shistubaddha, bodhane mattu salahege sooktha'],
+    4: ['Rahu', 'Bhinna yochane, achanaka tiruvugalu, tantrajnanadalli chaturya'],
+    5: ['Budha', 'Chaturya mattu chalaki, vyapara mattu samvahanakke sooktha'],
+    6: ['Shukra', 'Saundarya, sukha, kale mattu kutumba jeevanakke olavu'],
+    7: ['Ketu', 'Aala chintaka, adhyatma mattu samshodhaneyalli aasakti'],
+    8: ['Shani', 'Kashtapattu duduyuvavaru, yashassu nidhaanavagi bandu sthiravagiratte'],
+    9: ['Kuja', 'Dhairyashali mattu utsahi, nyayakkagi horaduvavaru']
+  };
+  const form = document.getElementById('calc');
+  function calc() {
+    const v = document.getElementById('dob').value;
+    const name = document.getElementById('fullname').value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { document.getElementById('reading').textContent = 'Dayavittu sariyaada huttida dinanka haaki.'; return; }
+    const [y, m, d] = v.split('-');
+    const mul = reduce(+d);
+    const bhag = reduce((y + m + d).split('').reduce((a, b) => a + +b, 0));
+    const letters = name.toLowerCase().replace(/[^a-z]/g, '');
+    const nm = letters ? reduce(letters.split('').reduce((a, c) => a + chaldean[c], 0)) : '–';
+    document.getElementById('rMul').textContent = mul;
+    document.getElementById('rBhag').textContent = bhag;
+    document.getElementById('rName').textContent = nm;
+    const [pm, tm] = meaning[mul];
+    const [pb] = meaning[bhag];
+    let txt = `<strong>Mulank ${mul} (${pm}):</strong> ${tm}. Nimma Bhagyank ${bhag}, idara adhipati ${pb}.`;
+    if (letters) txt += nm === mul || nm === bhag
+      ? ` Nimma hesarina sankhye ${nm} nimma janma sankhyegalige hondikeyaagide.`
+      : ` Nimma hesarina sankhye ${nm} janma sankhyegalige hondikeyaagilla. Hesarina spelling swalpa badalisidare olleyadu.`;
+    document.getElementById('reading').innerHTML = txt;
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault(); calc();
+    document.querySelectorAll('.res .n').forEach((n, i) => { n.classList.remove('pop'); void n.offsetWidth; n.style.animationDelay = (i * .12) + 's'; n.classList.add('pop'); });
+  });
+  calc();
+
+  // ---------- Booking form ----------
+  const bf = document.getElementById('bookForm');
+  bf.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('bName').value.trim();
+    const phone = document.getElementById('bPhone').value.replace(/\D/g, '');
+    const err = document.getElementById('formErr');
+    if (!name || phone.length < 10) { err.hidden = false; return; }
+    err.hidden = true;
+    const s = document.getElementById('bService').value;
+    const msg = `Namaskara Guruji, nanage ${s} bagge salahe beku.\nHesaru: ${name}\nPhone: ${phone}\nHuttida dinanka: ${document.getElementById('bDob').value || '-'}\nHuttida samaya: ${document.getElementById('bTime').value || '-'}\n${document.getElementById('bMsg').value}`;
+    document.getElementById('waLink').href = 'https://wa.me/919380381007?text=' + encodeURIComponent(msg);
+    document.getElementById('formFields').hidden = true;
+    document.getElementById('formDone').hidden = false;
+  });
+
+  // ---------- Scroll reveal (only for things below the first screen) ----------
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const groups = ['.sec-head', '.svc', '.love-photo', '.love-copy > *', '.love-list li', '.cta-inner > *', '.numero-copy', '.calc', '.about-photo', '.about-copy > *', '.step', '.gallery figure', '.review', 'details', '.contact-info', '.form', '.foot-grid > div', '.trust-item'];
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        el.classList.add('in'); io.unobserve(el);
+        // once revealed, hand control back to the element's own hover transitions
+        setTimeout(() => { el.classList.remove('reveal', 'in'); el.style.removeProperty('--d'); }, 1300);
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    groups.forEach(sel => {
+      document.querySelectorAll(sel).forEach((el, i) => {
+        if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: leave it visible
+        el.style.setProperty('--d', (Math.min(i % 4, 3) * 0.1) + 's');
+        el.classList.add('reveal');
+        io.observe(el);
+      });
+    });
+
+    // ---------- Count-up numbers ----------
+    const cio = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        cio.unobserve(en.target);
+        const el = en.target, full = el.textContent;
+        const m = full.match(/^(\d+(?:\.\d+)?)(.*)$/);
+        if (!m) return;
+        const end = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length, suffix = m[2];
+        const t0 = performance.now(), dur = 1400;
+        (function step(t) {
+          const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = (end * e).toFixed(dec) + suffix;
+          if (p < 1) requestAnimationFrame(step); else el.textContent = full;
+        })(t0);
+      });
+    }, { threshold: .6 });
+    document.querySelectorAll('.trust-num').forEach(n => cio.observe(n));
+  }
+})();
+</script>
+</body>
+</html>
